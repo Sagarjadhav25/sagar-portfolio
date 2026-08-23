@@ -42,3 +42,4 @@ $('#termform').onsubmit=e=>{e.preventDefault();const i=$('#term'),q=i.value.trim
 $('#accent').oninput=e=>document.documentElement.style.setProperty('--accent',e.target.value);$('#motion').onchange=e=>document.documentElement.style.setProperty('--shadow',e.target.checked?'none':'0 24px 80px #0009');
 window.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openWin('terminal')}if(e.key==='Escape'){$$('.window').forEach(w=>w.classList.remove('open'))}};
 </script></body></html>
+<script src="app.js"></script>
