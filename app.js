@@ -1,0 +1,10 @@
+const dialog=document.getElementById('commandDialog');
+const openBtn=document.getElementById('commandOpen');
+const closeBtn=document.getElementById('commandClose');
+const input=document.getElementById('commandInput');
+openBtn.addEventListener('click',()=>{dialog.showModal();setTimeout(()=>input.focus(),50)});
+closeBtn.addEventListener('click',()=>dialog.close());
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();dialog.showModal();setTimeout(()=>input.focus(),50)}if(e.key==='Escape'&&dialog.open)dialog.close()});
+document.querySelectorAll('[data-go]').forEach(btn=>btn.addEventListener('click',()=>{dialog.close();document.getElementById(btn.dataset.go).scrollIntoView({behavior:'smooth'})}));
+const items=[...document.querySelectorAll('.command-list button')];
+input.addEventListener('input',()=>{const q=input.value.toLowerCase().trim();items.forEach(item=>item.hidden=q&&!item.textContent.toLowerCase().includes(q))});
